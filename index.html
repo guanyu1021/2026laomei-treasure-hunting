@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>校園大冒險｜尋寶計分與權限管理系統</title>
+  <title>瓦多的豬豬尋寶任務</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Sans TC -->
@@ -62,7 +62,7 @@
       <div class="flex items-center gap-2.5">
         <span class="text-2xl sm:text-3xl">🧭</span>
         <div>
-          <h1 class="text-base sm:text-xl font-black tracking-wide leading-tight">校園大冒險｜尋寶系統</h1>
+          <h1 class="text-base sm:text-xl font-black tracking-wide leading-tight">瓦多的豬豬尋寶任務｜尋寶系統</h1>
           <div class="flex items-center gap-2 mt-0.5">
             <span id="sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-100">
               <span id="sync-dot" class="w-2 h-2 rounded-full bg-yellow-300 animate-pulse"></span>
@@ -1748,7 +1748,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `校園尋寶大冒險_最終戰報_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `瓦多的豬豬尋寶任務_最終戰報_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
