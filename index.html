@@ -118,14 +118,14 @@
 
           <button type="button" onclick="selectLoginRoleType('admin')" data-roletype="admin" class="role-type-btn p-3.5 rounded-2xl border-2 text-left transition">
             <div class="text-2xl mb-1">🏆</div>
-            <div class="text-sm font-black">總召中控台</div>
+            <div class="text-sm font-black">場控</div>
             <div class="text-[11px] font-bold opacity-75">大螢幕排行 & 密碼總表</div>
           </button>
         </div>
 
         <!-- 動態表單區塊 -->
         <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
-          <!-- 選項下拉（小隊 / 定點NPC / 遊走NPC 顯示；總召隱藏） -->
+          <!-- 選項下拉（小隊 / 定點NPC / 遊走NPC 顯示；場控隱藏） -->
           <div id="login-entity-wrapper">
             <label id="login-entity-label" for="login-entity-select" class="block text-xs font-black text-slate-600 uppercase tracking-wider mb-1.5">選擇小隊隊名</label>
             <select id="login-entity-select" class="w-full text-base sm:text-lg font-black bg-slate-50 border-2 border-slate-300 text-slate-800 rounded-xl px-4 py-3 focus:outline-none focus:border-amber-500">
@@ -155,7 +155,7 @@
               <li>• <strong>小隊登入碼</strong>：<code>T101</code>(1A)、<code>T102</code>(1B)、<code>T201</code>(2A)、<code>T202</code>(2B) ... 依序至 <code>T602</code>(6B)</li>
               <li>• <strong>定點 NPC 登入碼</strong>：<code>N01</code>(1號) ～ <code>N18</code>(18號)</li>
               <li>• <strong>遊走 NPC 登入碼</strong>：<code>W01</code>(遊走A)、<code>W02</code>(遊走B)、<code>W03</code>(遊走C)</li>
-              <li>• <strong>總召中控台密碼</strong>：<code>ADMIN2026</code>（登入後可列印全場帳密與18站金庫密碼總表）</li>
+              <li>• <strong>場控密碼</strong>：<code>ADMIN2026</code>（登入後可列印全場帳密與18站金庫密碼總表）</li>
             </ul>
           </details>
         </div>
@@ -350,7 +350,7 @@
       </div>
     </section>
 
-    <!-- ==================== 4. 總召中控台 & 大螢幕排行榜 ==================== -->
+    <!-- ==================== 4. 場控 & 大螢幕排行榜 ==================== -->
     <section id="view-admin" class="role-view hidden space-y-5">
       <!-- 計時器與中控工具列 -->
       <div class="bg-slate-900 text-white rounded-2xl shadow-xl p-4 sm:p-6 border-2 border-slate-700">
@@ -445,10 +445,10 @@
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="modal-fixed-npcs-creds"></div>
         </div>
 
-        <!-- 區塊 C：3 位遊走 NPC 與總召密碼 -->
+        <!-- 區塊 C：3 位遊走 NPC 與場控密碼 -->
         <div>
           <h4 class="text-sm font-black text-teal-800 bg-teal-100 px-3 py-1.5 rounded-lg inline-block mb-3">
-            三、遊走 NPC 關主與總召中控登入碼
+            三、遊走 NPC 關主與場控登入碼
           </h4>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="modal-roaming-admin-creds"></div>
         </div>
@@ -541,7 +541,7 @@
       C: { id: "C", name: "遊走 NPC C", pin: "W03" }
     };
 
-    // 總召管理密碼
+    // 場控管理密碼
     const ADMIN_PIN = "ADMIN2026";
 
     // 9 種寶物定義
@@ -822,7 +822,7 @@
         pinInput.placeholder = "例如 W01";
       } else if (roleType === "admin") {
         entityWrapper.classList.add("hidden");
-        pinLabel.textContent = "輸入總召中控台管理密碼";
+        pinLabel.textContent = "輸入場控管理密碼";
         pinInput.placeholder = "預設 ADMIN2026";
       }
     };
@@ -863,7 +863,7 @@
         currentSession = { roleType: "roaming-npc", entityId: cfg.id };
       } else if (roleType === "admin") {
         if (pinVal !== ADMIN_PIN) {
-          showToast("總召中控台管理密碼錯誤！", "error");
+          showToast("場控管理密碼錯誤！", "error");
           return;
         }
         currentSession = { roleType: "admin", entityId: "ADMIN" };
@@ -918,7 +918,7 @@
         roleBadge.textContent = `🏃 遊走 NPC ${currentSession.entityId}`;
         document.getElementById("view-roaming-npc").classList.remove("hidden");
       } else if (currentSession.roleType === "admin") {
-        roleBadge.textContent = `🏆 總召中控台`;
+        roleBadge.textContent = `🏆 場控`;
         document.getElementById("view-admin").classList.remove("hidden");
       }
 
@@ -1609,7 +1609,7 @@
       }
     }
 
-    // ==================== 9. 視角 4：總召中控台 & 大螢幕排行榜 ====================
+    // ==================== 9. 視角 4：場控 & 大螢幕排行榜 ====================
     let timerInterval = null;
 
     function startLocalTimerTicker() {
@@ -1701,7 +1701,7 @@
       }
       document.getElementById("modal-fixed-npcs-creds").innerHTML = fixedHtml;
 
-      // 3. 遊走 NPC 與總召
+      // 3. 遊走 NPC 與場控
       const roamingHtml = Object.values(ROAMING_NPC_CONFIGS).map(r => `
         <div class="bg-teal-50 border border-teal-200 rounded-xl p-2.5 text-xs">
           <div class="font-black text-slate-800 text-sm">${r.name}</div>
@@ -1710,7 +1710,7 @@
       `).join("");
       const adminHtml = `
         <div class="bg-slate-800 text-white rounded-xl p-2.5 text-xs">
-          <div class="font-black text-amber-400 text-sm">總召中控台</div>
+          <div class="font-black text-amber-400 text-sm">場控</div>
           <div class="mt-1 font-bold text-slate-200">密碼：<span class="font-mono font-black text-white text-sm">${ADMIN_PIN}</span></div>
         </div>
       `;
