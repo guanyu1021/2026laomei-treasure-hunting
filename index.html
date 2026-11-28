@@ -155,7 +155,6 @@
               <li>• <strong>小隊登入碼</strong>：<code>T101</code>(1A)、<code>T102</code>(1B)、<code>T201</code>(2A)、<code>T202</code>(2B) ... 依序至 <code>T602</code>(6B)</li>
               <li>• <strong>定點 NPC 登入碼</strong>：<code>N01</code>(1號) ～ <code>N18</code>(18號)</li>
               <li>• <strong>遊走 NPC 登入碼</strong>：<code>W01</code>(遊走A)、<code>W02</code>(遊走B)、<code>W03</code>(遊走C)</li>
-              <li>• <strong>場控密碼</strong>：<code>ADMIN2026</code>（登入後可列印全場帳密與18站金庫密碼總表）</li>
             </ul>
           </details>
         </div>
@@ -823,7 +822,7 @@
       } else if (roleType === "admin") {
         entityWrapper.classList.add("hidden");
         pinLabel.textContent = "輸入場控管理密碼";
-        pinInput.placeholder = "預設 ADMIN2026";
+        pinInput.placeholder = "請輸入密碼";
       }
     };
 
