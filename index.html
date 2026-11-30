@@ -174,15 +174,28 @@
             <h2 id="team-header-name" class="text-2xl sm:text-3xl font-black text-slate-800 mt-1.5">第 1A 小隊</h2>
           </div>
 
-          <div class="flex items-center gap-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-5 py-3.5 rounded-2xl shadow">
-            <div>
-              <div class="text-xs font-bold text-amber-100">目前總積分</div>
-              <div id="team-total-score" class="text-3xl sm:text-4xl font-black tracking-tight">0</div>
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- 10分鐘活躍度倒數計時器 -->
+            <div id="team-inactivity-box" class="bg-slate-800 text-white px-4 py-3 rounded-2xl shadow border-2 border-slate-600">
+              <div class="text-[11px] font-bold text-amber-300 flex items-center gap-1">
+                <span>⏱️</span> 得分活躍倒數（逾時 -100分）
+              </div>
+              <div id="team-inactivity-timer" class="text-2xl sm:text-3xl font-black font-mono tracking-wider text-white mt-0.5">
+                10:00
+              </div>
             </div>
-            <div class="h-10 w-px bg-white/30"></div>
-            <div>
-              <div class="text-xs font-bold text-amber-100">已破金庫</div>
-              <div class="text-xl sm:text-2xl font-black"><span id="team-vault-count">0</span><span class="text-sm font-bold opacity-80">/18</span></div>
+
+            <!-- 積分與金庫數 -->
+            <div class="flex items-center gap-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white px-5 py-3.5 rounded-2xl shadow">
+              <div>
+                <div class="text-xs font-bold text-amber-100">目前總積分</div>
+                <div id="team-total-score" class="text-3xl sm:text-4xl font-black tracking-tight">0</div>
+              </div>
+              <div class="h-10 w-px bg-white/30"></div>
+              <div>
+                <div class="text-xs font-bold text-amber-100">已破金庫</div>
+                <div class="text-xl sm:text-2xl font-black"><span id="team-vault-count">0</span><span class="text-sm font-bold opacity-80">/18</span></div>
+              </div>
             </div>
           </div>
         </div>
@@ -248,7 +261,7 @@
       <!-- 本隊得分紀錄明細 -->
       <div class="bg-white rounded-2xl shadow-md border-2 border-slate-200 p-4 sm:p-6">
         <h3 class="text-lg font-black text-slate-800 flex items-center gap-2 mb-3">
-          <span>📜</span> 本隊得分紀錄明細
+          <span>📜</span> 本隊得分與扣分紀錄明細
         </h3>
         <div id="team-logs-list" class="space-y-2 max-h-72 overflow-y-auto pr-1">
           <!-- JS 動態生成 -->
@@ -351,22 +364,13 @@
 
     <!-- ==================== 4. 場控 & 大螢幕排行榜 ==================== -->
     <section id="view-admin" class="role-view hidden space-y-5">
-      <!-- 計時器與中控工具列 -->
+      <!-- 中控工具列（已移除 70 分鐘計時器） -->
       <div class="bg-slate-900 text-white rounded-2xl shadow-xl p-4 sm:p-6 border-2 border-slate-700">
         <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div class="bg-slate-800 border border-slate-600 px-5 py-3 rounded-2xl text-center">
-              <div class="text-xs font-bold text-amber-400 tracking-wider">尋寶剩餘時間 (70分鐘)</div>
-              <div id="timer-display" class="text-4xl sm:text-5xl font-black font-mono tracking-wider text-white mt-0.5">70:00</div>
-            </div>
-            <div class="flex flex-col gap-2">
-              <button type="button" id="timer-start-btn" onclick="toggleTimer()" class="px-4 py-2 rounded-xl font-black text-sm bg-emerald-500 hover:bg-emerald-600 text-slate-950 transition">
-                ▶ 開始計時
-              </button>
-              <button type="button" onclick="resetTimer()" class="px-4 py-1.5 rounded-xl font-bold text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 transition">
-                ↺ 重設 70:00
-              </button>
-            </div>
+          <div>
+            <div class="text-xs font-black text-amber-400 tracking-wider uppercase">場控管理中心</div>
+            <div class="text-lg sm:text-xl font-black text-white mt-0.5">全場計分與活躍度監控台</div>
+            <div class="text-xs text-slate-400 font-bold mt-1">※ 重置全場後，各隊首次登入即啟動 10 分鐘得分倒數，逾時自動扣 100 分</div>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-2.5">
@@ -461,7 +465,7 @@
       <div class="text-3xl mb-2">⚠️</div>
       <h3 class="text-xl font-black text-slate-800">確定要重置全場 12 隊紀錄嗎？</h3>
       <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-        此動作將會清空 <strong class="text-rose-600">1A ～ 6B 共 12 小隊</strong> 的分數、起點與金庫進度、遊走任務與成就紀錄，且無法復原！
+        此動作將會清空 <strong class="text-rose-600">1A ～ 6B 共 12 小隊</strong> 的分數、起點與金庫進度、遊走任務、成就紀錄與 10 分鐘計時狀態（各隊下次登入時將重新開始 10 分鐘計時），且無法復原！
       </p>
       <div class="mt-6 flex items-center justify-end gap-3">
         <button type="button" onclick="closeModal('reset-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 text-sm">取消</button>
@@ -478,23 +482,22 @@
 
     // =========================================================================
     // 【雲端連線設定區】
-    // 若要讓現場所有手機即時連線，請將下方 MANUAL_FIREBASE_CONFIG 替換為您的 Firebase 設定物件：
-    // 例如：{ apiKey: "AIzaSy...", authDomain: "...", projectId: "...", ... }
-    // 若保持 null，系統會自動偵測執行環境或降級為「本機多分頁即時同步模式」。
     // =========================================================================
-    const MANUAL_FIREBASE_CONFIG  = {
-  		apiKey: "AIzaSyBVYHPzahwMyu7etp7PapuO4xW2XQ7oqOI",
-  		authDomain: "laomei-treasurehunting.firebaseapp.com",
-  		projectId: "laomei-treasurehunting",
-  		storageBucket: "laomei-treasurehunting.firebasestorage.app",
-  		messagingSenderId: "729064023327",
-  		appId: "1:729064023327:web:157616d20c6218cec07c2a",
-  		measurementId: "G-EPN5P1WX64"
-        };
+    const MANUAL_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBVYHPzahwMyu7etp7PapuO4xW2XQ7oqOI",
+      authDomain: "laomei-treasurehunting.firebaseapp.com",
+      projectId: "laomei-treasurehunting",
+      storageBucket: "laomei-treasurehunting.firebasestorage.app",
+      messagingSenderId: "729064023327",
+      appId: "1:729064023327:web:157616d20c6218cec07c2a",
+      measurementId: "G-EPN5P1WX64"
+    };
+
+    // 10 分鐘無分數變動懲罰常數
+    const INACTIVITY_LIMIT_MS = 10 * 60 * 1000; // 10 分鐘（毫秒）
+    const INACTIVITY_PENALTY_POINTS = 100;      // 逾時扣除 100 分
 
     // ==================== 1. 角色帳號、起點與密碼常數定義 ====================
-    // 12 小隊定義：1A, 1B, 2A, 2B ... 6A, 6B
-    // 起點公式：第 xA 隊 -> 3x - 2 號；第 xB 隊 -> 3x - 1 號
     const TEAM_CONFIGS = [];
     for (let x = 1; x <= 6; x++) {
       TEAM_CONFIGS.push({
@@ -511,7 +514,6 @@
       });
     }
 
-    // 18 位定點 NPC 登入碼與藏匿金庫密碼
     const FIXED_NPC_CONFIGS = {
       1:  { id: 1,  pin: "N01", vaultCode: "K7M2" },
       2:  { id: 2,  pin: "N02", vaultCode: "H4P9" },
@@ -533,17 +535,14 @@
       18: { id: 18, pin: "N18", vaultCode: "Z4T7" }
     };
 
-    // 3 位遊走 NPC 登入碼
     const ROAMING_NPC_CONFIGS = {
       A: { id: "A", name: "遊走 NPC A", pin: "W01" },
       B: { id: "B", name: "遊走 NPC B", pin: "W02" },
       C: { id: "C", name: "遊走 NPC C", pin: "W03" }
     };
 
-    // 場控管理密碼
     const ADMIN_PIN = "ADMIN2026";
 
-    // 9 種寶物定義
     const TREASURE_TYPES = [
       { id: "A-R", shape: "A", color: "R", name: "紅寶石 A", bgClass: "bg-rose-500", borderClass: "border-rose-700", textClass: "text-rose-700", lightBg: "bg-rose-50" },
       { id: "A-G", shape: "A", color: "G", name: "翡翠綠 A", bgClass: "bg-emerald-500", borderClass: "border-emerald-700", textClass: "text-emerald-700", lightBg: "bg-emerald-50" },
@@ -556,7 +555,6 @@
       { id: "C-B", shape: "C", color: "B", name: "藍水晶 C", bgClass: "bg-sky-500", borderClass: "border-sky-700", textClass: "text-sky-700", lightBg: "bg-sky-50" }
     ];
 
-    // 五大成就定義（依最新規格設定分數）
     const ACHIEVEMENT_DEFS = [
       { id: "newbie", title: "《我是新來的》", points: 100, desc: "解開本隊專屬起點定點 NPC 的金庫密碼" },
       { id: "strong5", title: "《好強歐555555》", points: 150, desc: "累積解開任意 5 個定點 NPC 的金庫密碼" },
@@ -571,9 +569,10 @@
         name: cfg.name,
         starterNpc: cfg.starterNpc,
         score: 0,
-        unlockedVaults: [],   // 已繳交寶物開啟金庫輸入權限的 NPC 編號
-        crackedVaults: [],    // 已成功輸入密碼破解金庫的 NPC 編號
-        roamingCompleted: [], // 已完成的遊走 NPC 代號 ['A','B','C']
+        lastScoreChangeAt: null, // null 代表尚未首次登入（未開始計時）；首次登入或每次分數變動會更新為時間戳
+        unlockedVaults: [],
+        crackedVaults: [],
+        roamingCompleted: [],
         achievements: [],
         logs: []
       };
@@ -586,10 +585,7 @@
     let appState = {
       teams: {},
       settings: {
-        blindMode: false,
-        timerSeconds: 70 * 60,
-        timerRunning: false,
-        timerUpdatedAt: Date.now()
+        blindMode: false
       }
     };
 
@@ -597,10 +593,8 @@
       appState.teams[cfg.id] = createInitialTeamData(cfg);
     });
 
-    // 目前登入鎖定的角色 Session: { roleType: 'team'|'fixed-npc'|'roaming-npc'|'admin', entityId: '1A'|1|'A'|'ADMIN' }
     let currentSession = null;
 
-    // 登入大廳表單狀態 & 關主操作暫存狀態
     let uiState = {
       loginRoleType: "team",
       fixedNpcTargetTeamId: "1A",
@@ -614,9 +608,11 @@
     let auth = null;
     const appId = typeof __app_id !== "undefined" ? __app_id : "campus-treasure-hunt-v2";
 
-    // ==================== 3. 儲存與同步引擎（Firebase 雲端 + LocalStorage 跨分頁即時同步） ====================
+    // 防止同一瞬間重複執行懲罰寫入的記憶體鎖
+    const penaltyProcessingLock = {};
+
+    // ==================== 3. 儲存與同步引擎 ====================
     async function initStorageSystem() {
-      // 嘗試讀取已儲存的登入 Session（重整網頁不用重新輸入密碼）
       try {
         const savedSession = sessionStorage.getItem(SESSION_AUTH_KEY);
         if (savedSession) {
@@ -624,7 +620,6 @@
         }
       } catch (e) { /* 忽略 */ }
 
-      // 決定 Firebase 設定來源
       let firebaseConfig = MANUAL_FIREBASE_CONFIG;
       if (!firebaseConfig && typeof __firebase_config !== "undefined" && __firebase_config) {
         try {
@@ -660,7 +655,6 @@
         }
       }
 
-      // 降級為本機多分頁即時同步模式
       enableLocalSyncMode();
     }
 
@@ -669,7 +663,6 @@
       updateSyncBadge("local", "本機同步模式（開多分頁可測不同角色即時互動）");
       loadFromLocalStorage();
 
-      // 監聽其他瀏覽器分頁的變更，實現多分頁即時同步
       window.addEventListener("storage", (e) => {
         if (e.key === LOCAL_STORAGE_DATA_KEY && e.newValue) {
           try {
@@ -680,6 +673,8 @@
         }
       });
 
+      // 若重整網頁時已登入小隊且該隊尚未啟動計時，補啟動計時
+      ensureLoggedInTeamTimerStarted();
       applyAuthRouting();
     }
 
@@ -730,6 +725,8 @@
             appState.teams[data.id] = { ...createInitialTeamData(cfg), ...data };
           }
         });
+        // 同步到最新資料後，若目前登入的是小隊且尚未啟動 10 分鐘計時，立即啟動
+        ensureLoggedInTeamTimerStarted();
         renderCurrentRoleView();
       });
 
@@ -775,7 +772,128 @@
       }
     }
 
-    // ==================== 4. 身分登入與嚴格權限鎖定控制 ====================
+    // ==================== 4. 10分鐘無分數變動懲罰監控引擎 ====================
+    // 當小隊首次登入（或重置後首次登入）時，啟動 10 分鐘計時
+    async function ensureLoggedInTeamTimerStarted() {
+      if (!currentSession || currentSession.roleType !== "team") return;
+      const teamId = currentSession.entityId;
+      const team = appState.teams[teamId];
+      if (!team) return;
+
+      if (!team.lastScoreChangeAt && !penaltyProcessingLock[teamId]) {
+        penaltyProcessingLock[teamId] = true;
+        try {
+          const updatedTeam = JSON.parse(JSON.stringify(team));
+          updatedTeam.lastScoreChangeAt = Date.now();
+          await saveTeamData(updatedTeam);
+          showToast(`⏱️ 已啟動 ${updatedTeam.name} 的 10 分鐘活躍度倒數計時！`, "info");
+        } finally {
+          penaltyProcessingLock[teamId] = false;
+        }
+      }
+    }
+
+    // 每秒檢查所有已啟動計時的小隊是否超過 10 分鐘無分數變動
+    function startInactivityWatcher() {
+      setInterval(async () => {
+        const now = Date.now();
+
+        for (const cfg of TEAM_CONFIGS) {
+          const team = appState.teams[cfg.id];
+          if (!team || !team.lastScoreChangeAt) continue;
+
+          const elapsed = now - team.lastScoreChangeAt;
+          if (elapsed >= INACTIVITY_LIMIT_MS && !penaltyProcessingLock[team.id]) {
+            penaltyProcessingLock[team.id] = true;
+            try {
+              // 計算跨越了幾個 10 分鐘週期（通常為 1 個週期，避免重複扣分並精準重置新的 10 分鐘）
+              const missedCycles = Math.floor(elapsed / INACTIVITY_LIMIT_MS);
+              const totalPenalty = missedCycles * INACTIVITY_PENALTY_POINTS;
+              const updatedTeam = JSON.parse(JSON.stringify(team));
+
+              updatedTeam.score -= totalPenalty;
+              updatedTeam.lastScoreChangeAt = team.lastScoreChangeAt + missedCycles * INACTIVITY_LIMIT_MS;
+
+              for (let c = 0; c < missedCycles; c++) {
+                updatedTeam.logs.unshift({
+                  time: getTimeString(),
+                  type: "penalty",
+                  title: "超過 10 分鐘無分數變動懲罰（重新計時 10 分鐘）",
+                  points: -INACTIVITY_PENALTY_POINTS
+                });
+              }
+
+              await saveTeamData(updatedTeam);
+
+              if (currentSession && currentSession.roleType === "team" && currentSession.entityId === team.id) {
+                showToast(`⚠️ 超過 10 分鐘沒有分數變動！已扣除 ${totalPenalty} 分，並重新計時 10 分鐘！`, "error");
+              } else if (currentSession && currentSession.roleType === "admin") {
+                showToast(`⚠️ ${team.name} 超過 10 分鐘無分數變動，已自動扣除 ${totalPenalty} 分！`, "warning");
+              }
+            } finally {
+              penaltyProcessingLock[team.id] = false;
+            }
+          }
+        }
+
+        // 更新畫面上的倒數秒數文字
+        updateInactivityTimerDisplays();
+      }, 1000);
+    }
+
+    function formatCountdownMs(ms) {
+      const clamped = Math.max(0, ms);
+      const totalSec = Math.ceil(clamped / 1000);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateInactivityTimerDisplays() {
+      const now = Date.now();
+
+      // 1. 更新小隊戰情室頂部的 10 分鐘倒數框
+      if (currentSession && currentSession.roleType === "team") {
+        const team = appState.teams[currentSession.entityId];
+        const timerEl = document.getElementById("team-inactivity-timer");
+        const boxEl = document.getElementById("team-inactivity-box");
+        if (team && timerEl && boxEl) {
+          if (!team.lastScoreChangeAt) {
+            timerEl.textContent = "10:00";
+          } else {
+            const remaining = Math.max(0, INACTIVITY_LIMIT_MS - (now - team.lastScoreChangeAt));
+            timerEl.textContent = formatCountdownMs(remaining);
+            if (remaining <= 2 * 60 * 1000) {
+              boxEl.className = "bg-rose-700 text-white px-4 py-3 rounded-2xl shadow border-2 border-rose-300 animate-pulse";
+            } else {
+              boxEl.className = "bg-slate-800 text-white px-4 py-3 rounded-2xl shadow border-2 border-slate-600";
+            }
+          }
+        }
+      }
+
+      // 2. 更新場控排行榜上每隊的活躍倒數標籤
+      if (currentSession && currentSession.roleType === "admin") {
+        TEAM_CONFIGS.forEach(cfg => {
+          const team = appState.teams[cfg.id];
+          const badgeEl = document.getElementById(`admin-team-timer-${cfg.id}`);
+          if (team && badgeEl) {
+            if (!team.lastScoreChangeAt) {
+              badgeEl.textContent = "⏱️ 尚未登入";
+              badgeEl.className = "text-xs font-bold bg-slate-200 text-slate-600 px-2.5 py-0.5 rounded-full";
+            } else {
+              const remaining = Math.max(0, INACTIVITY_LIMIT_MS - (now - team.lastScoreChangeAt));
+              badgeEl.textContent = `⏱️ 剩 ${formatCountdownMs(remaining)}`;
+              badgeEl.className = remaining <= 2 * 60 * 1000
+                ? "text-xs font-black bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full animate-pulse"
+                : "text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full";
+            }
+          }
+        });
+      }
+    }
+
+    // ==================== 5. 身分登入與嚴格權限鎖定控制 ====================
     window.selectLoginRoleType = function(roleType) {
       uiState.loginRoleType = roleType;
 
@@ -826,7 +944,7 @@
       }
     };
 
-    window.handleLoginSubmit = function(e) {
+    window.handleLoginSubmit = async function(e) {
       e.preventDefault();
       const roleType = uiState.loginRoleType;
       const entityVal = document.getElementById("login-entity-select").value;
@@ -874,6 +992,11 @@
 
       showToast("登入成功！已鎖定專屬操作介面。", "success");
       applyAuthRouting();
+
+      // 若小隊第一次登入（或重置後首次登入），立即啟動該隊 10 分鐘計時
+      if (currentSession.roleType === "team") {
+        await ensureLoggedInTeamTimerStarted();
+      }
     };
 
     window.logoutRole = function() {
@@ -891,7 +1014,6 @@
       const headerControls = document.getElementById("header-auth-controls");
       const roleBadge = document.getElementById("current-role-badge");
 
-      // 先隱藏所有視圖
       document.querySelectorAll(".role-view").forEach(el => el.classList.add("hidden"));
 
       if (!currentSession) {
@@ -901,7 +1023,6 @@
         return;
       }
 
-      // 已登入：隱藏大廳，顯示右上角鎖定徽章與登出按鈕
       lobby.classList.add("hidden");
       headerControls.classList.remove("hidden");
       headerControls.classList.add("flex");
@@ -932,7 +1053,7 @@
       else if (currentSession.roleType === "admin") renderAdminView();
     }
 
-    // ==================== 5. 遊戲規則引擎（組合給分 & 五大成就） ====================
+    // ==================== 6. 遊戲規則引擎（組合給分 & 五大成就） ====================
     function evaluateTreasureCombo(treasureIds) {
       if (treasureIds.length !== 3) return null;
       const items = treasureIds.map(id => TREASURE_TYPES.find(t => t.id === id));
@@ -968,26 +1089,22 @@
       return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     }
 
-    // 自動判定並核發五大成就（依最新指定分數）
     function checkAndGrantAchievements(team) {
       const newlyGranted = [];
       const crackedSet = new Set(team.crackedVaults);
 
-      // 1. 《我是新來的》(+100分)：解開自己專屬起點定點 NPC 的金庫密碼
       if (!team.achievements.includes("newbie") && crackedSet.has(team.starterNpc)) {
         team.achievements.push("newbie");
         team.score += 100;
         newlyGranted.push({ title: "《我是新來的》", points: 100 });
       }
 
-      // 2. 《好強歐555555》(+150分)：累積解開任意 5 個定點 NPC 的金庫密碼
       if (!team.achievements.includes("strong5") && crackedSet.size >= 5) {
         team.achievements.push("strong5");
         team.score += 150;
         newlyGranted.push({ title: "《好強歐555555》", points: 150 });
       }
 
-      // 3. 《我就愛跳著走》(+250分)：所有奇數或所有偶數
       if (!team.achievements.includes("halfAll")) {
         const odds = [1, 3, 5, 7, 9, 11, 13, 15, 17];
         const evens = [2, 4, 6, 8, 10, 12, 14, 16, 18];
@@ -1001,14 +1118,12 @@
         }
       }
 
-      // 4. 《我是天才》(+500分)：全部 18 個定點 NPC
       if (!team.achievements.includes("genius") && crackedSet.size === 18) {
         team.achievements.push("genius");
         team.score += 500;
         newlyGranted.push({ title: "《我是天才》", points: 500 });
       }
 
-      // 5. 《不務正業》(+200分)：全部 3 位遊走 NPC
       if (!team.achievements.includes("slacker") && team.roamingCompleted.length >= 3) {
         team.achievements.push("slacker");
         team.score += 200;
@@ -1027,7 +1142,7 @@
       return newlyGranted;
     }
 
-    // ==================== 6. 視角 1：小隊專屬視角邏輯與渲染 ====================
+    // ==================== 7. 視角 1：小隊專屬視角邏輯與渲染 ====================
     window.submitVaultPassword = async function(npcId) {
       if (!currentSession || currentSession.roleType !== "team") return;
       const team = JSON.parse(JSON.stringify(appState.teams[currentSession.entityId]));
@@ -1061,6 +1176,7 @@
       const wasStarterCrackedBefore = team.crackedVaults.includes(team.starterNpc);
       team.crackedVaults.push(npcId);
       team.score += 100;
+      team.lastScoreChangeAt = Date.now(); // 分數變動，重新計時新的 10 分鐘
       team.logs.unshift({
         time: getTimeString(),
         type: "vault",
@@ -1071,7 +1187,7 @@
       const granted = checkAndGrantAchievements(team);
       await saveTeamData(team);
 
-      let msg = `🎉 密碼正確！成功開啟第 ${npcId} 號金庫 (+100分)`;
+      let msg = `🎉 密碼正確！成功開啟第 ${npcId} 號金庫 (+100分)，10分鐘活躍計時已重置`;
       if (!wasStarterCrackedBefore && npcId === team.starterNpc) {
         msg += `！起點任務完成，全場 18 座定點 NPC 已全面開放！`;
       } else if (granted.length > 0) {
@@ -1105,13 +1221,14 @@
       const team = appState.teams[currentSession.entityId];
       if (!team) return;
 
-      // 計算目前名次
       const sortedTeams = Object.values(appState.teams).sort((a, b) => b.score - a.score || b.crackedVaults.length - a.crackedVaults.length);
       const myRank = sortedTeams.findIndex(t => t.id === team.id) + 1;
 
       document.getElementById("team-header-name").textContent = team.name;
       document.getElementById("team-total-score").textContent = team.score;
       document.getElementById("team-vault-count").textContent = team.crackedVaults.length;
+
+      updateInactivityTimerDisplays();
 
       const rankBadge = document.getElementById("team-rank-badge");
       if (appState.settings.blindMode) {
@@ -1198,7 +1315,7 @@
         `;
       }
 
-      // 渲染 1~18 號定點金庫狀態網格（起點未解鎖前，其餘 17 站顯示鎖定）
+      // 渲染 1~18 號定點金庫狀態網格
       const gridEl = document.getElementById("team-npc-grid");
       let gridHtml = "";
       for (let i = 1; i <= 18; i++) {
@@ -1277,7 +1394,7 @@
         `;
       }).join("");
 
-      // 渲染小隊可見的簡明排行榜（僅顯示隊名與總分，不顯示別隊金庫進度）
+      // 渲染小隊可見的簡明排行榜
       const isBlind = appState.settings.blindMode;
       const blindTag = document.getElementById("team-view-blind-tag");
       if (isBlind) blindTag.classList.remove("hidden");
@@ -1306,24 +1423,32 @@
         `;
       }).join("");
 
-      // 渲染本隊得分紀錄明細
+      // 渲染本隊得分與扣分紀錄明細
       const logsEl = document.getElementById("team-logs-list");
       if (!team.logs || team.logs.length === 0) {
         logsEl.innerHTML = `<div class="text-center py-6 text-xs font-bold text-slate-400">尚無得分紀錄，快出發尋找扭蛋寶物吧！</div>`;
       } else {
-        logsEl.innerHTML = team.logs.map(log => `
-          <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm">
-            <div class="flex items-center gap-2.5 pr-2">
-              <span class="font-mono text-xs text-slate-400 shrink-0">${log.time}</span>
-              <span class="font-bold text-slate-700">${log.title}</span>
+        logsEl.innerHTML = team.logs.map(log => {
+          const isPenalty = log.points < 0;
+          const ptsText = isPenalty ? `${log.points}` : `+${log.points}`;
+          const ptsClass = isPenalty ? "font-black text-rose-600 shrink-0" : "font-black text-emerald-600 shrink-0";
+          const rowClass = isPenalty
+            ? "flex items-center justify-between bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm"
+            : "flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm";
+          return `
+            <div class="${rowClass}">
+              <div class="flex items-center gap-2.5 pr-2">
+                <span class="font-mono text-xs text-slate-400 shrink-0">${log.time}</span>
+                <span class="font-bold ${isPenalty ? "text-rose-800" : "text-slate-700"}">${log.title}</span>
+              </div>
+              <span class="${ptsClass}">${ptsText}</span>
             </div>
-            <span class="font-black text-emerald-600 shrink-0">+${log.points}</span>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
     }
 
-    // ==================== 7. 視角 2：定點 NPC 專屬操作台邏輯與渲染 ====================
+    // ==================== 8. 視角 2：定點 NPC 專屬操作台邏輯與渲染 ====================
     window.selectFixedNpcTargetTeam = function(teamId) {
       uiState.fixedNpcTargetTeamId = teamId;
       renderFixedNpcView();
@@ -1358,14 +1483,12 @@
         return;
       }
 
-      // 防呆 1：檢核起點是否已解鎖
       const isStarterUnlocked = team.crackedVaults.includes(team.starterNpc);
       if (!isStarterUnlocked && npcId !== team.starterNpc) {
         showToast(`⛔ 操作阻擋：${team.name} 尚未解鎖其專屬起點（第 ${team.starterNpc} 號站）金庫密碼，請引導他們先回去完成起點！`, "error");
         return;
       }
 
-      // 防呆 2：一輪內不可重複兌換同一位定點 NPC
       const isRoundTwo = team.crackedVaults.length >= 18;
       if (!isRoundTwo && team.unlockedVaults.includes(npcId)) {
         showToast(`⛔ 操作阻擋：${team.name} 已經在本站兌換過寶物了（一輪內每位定點 NPC 限兌換一次）！`, "error");
@@ -1379,6 +1502,7 @@
 
       let earnedPoints = isRoundTwo ? Math.ceil(combo.basePoints / 2) : combo.basePoints;
       team.score += earnedPoints;
+      team.lastScoreChangeAt = Date.now(); // 分數變動，重新計時新的 10 分鐘
 
       if (!isRoundTwo) {
         team.unlockedVaults.push(npcId);
@@ -1413,7 +1537,6 @@
       document.getElementById("fixed-npc-station-title").textContent = `第 ${npcId} 號定點 NPC`;
       document.getElementById("fixed-npc-password-display").textContent = npcCfg.vaultCode;
 
-      // 渲染 1A ~ 6B 小隊按鈕
       const teamBtnsEl = document.getElementById("fixed-npc-team-buttons");
       teamBtnsEl.innerHTML = TEAM_CONFIGS.map(cfg => {
         const t = appState.teams[cfg.id];
@@ -1443,7 +1566,6 @@
         `;
       }).join("");
 
-      // 檢查選定小隊狀態與防呆提示
       const targetTeam = appState.teams[uiState.fixedNpcTargetTeamId];
       const warningEl = document.getElementById("fixed-npc-team-warning");
       const isStarterUnlocked = targetTeam.crackedVaults.includes(targetTeam.starterNpc);
@@ -1479,7 +1601,6 @@
         warningEl.classList.add("hidden");
       }
 
-      // 渲染 3 個已選寶物插槽
       const slotsEl = document.getElementById("selected-treasure-slots");
       let slotsHtml = "";
       for (let idx = 0; idx < 3; idx++) {
@@ -1503,7 +1624,6 @@
       }
       slotsEl.innerHTML = slotsHtml;
 
-      // 渲染 9 種寶物按鍵
       const pickerEl = document.getElementById("treasure-picker-grid");
       pickerEl.innerHTML = TREASURE_TYPES.map(item => `
         <button type="button" onclick="addTreasureToSelection('${item.id}')"
@@ -1515,7 +1635,6 @@
         </button>
       `).join("");
 
-      // 渲染判分預覽與按鈕啟用狀態
       const submitBtn = document.getElementById("submit-fixed-npc-btn");
       const previewTitle = document.getElementById("combo-preview-title");
       const previewSub = document.getElementById("combo-preview-subtitle");
@@ -1536,7 +1655,7 @@
       }
     }
 
-    // ==================== 8. 視角 3：遊走 NPC 專屬操作台邏輯與渲染 ====================
+    // ==================== 9. 視角 3：遊走 NPC 專屬操作台邏輯與渲染 ====================
     window.selectRoamingTargetTeam = function(teamId) {
       uiState.roamingTargetTeamId = teamId;
       renderRoamingNpcView();
@@ -1556,6 +1675,7 @@
 
       team.roamingCompleted.push(role);
       team.score += pts;
+      team.lastScoreChangeAt = Date.now(); // 分數變動，重新計時新的 10 分鐘
       team.logs.unshift({
         time: getTimeString(),
         type: "roaming",
@@ -1608,63 +1728,7 @@
       }
     }
 
-    // ==================== 9. 視角 4：場控 & 大螢幕排行榜 ====================
-    let timerInterval = null;
-
-    function startLocalTimerTicker() {
-      if (timerInterval) clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        if (appState.settings.timerRunning) {
-          const elapsed = Math.floor((Date.now() - appState.settings.timerUpdatedAt) / 1000);
-          const remaining = Math.max(0, appState.settings.timerSeconds - elapsed);
-          updateTimerDOM(remaining);
-          if (remaining === 0) {
-            appState.settings.timerRunning = false;
-            updateTimerDOM(0);
-          }
-        } else {
-          updateTimerDOM(appState.settings.timerSeconds);
-        }
-      }, 500);
-    }
-
-    function updateTimerDOM(totalSec) {
-      const mins = Math.floor(totalSec / 60);
-      const secs = totalSec % 60;
-      const display = document.getElementById("timer-display");
-      if (display) {
-        display.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-        if (totalSec <= 600 && totalSec > 0) display.classList.add("text-amber-400");
-        else display.classList.remove("text-amber-400");
-      }
-      const btn = document.getElementById("timer-start-btn");
-      if (btn) {
-        if (appState.settings.timerRunning) {
-          btn.textContent = "⏸ 暫停計時";
-          btn.className = "px-4 py-2 rounded-xl font-black text-sm bg-amber-500 hover:bg-amber-600 text-slate-950 transition";
-        } else {
-          btn.textContent = "▶ 開始計時";
-          btn.className = "px-4 py-2 rounded-xl font-black text-sm bg-emerald-500 hover:bg-emerald-600 text-slate-950 transition";
-        }
-      }
-    }
-
-    window.toggleTimer = async function() {
-      const now = Date.now();
-      if (appState.settings.timerRunning) {
-        const elapsed = Math.floor((now - appState.settings.timerUpdatedAt) / 1000);
-        const remaining = Math.max(0, appState.settings.timerSeconds - elapsed);
-        await saveGlobalSettings({ timerSeconds: remaining, timerRunning: false, timerUpdatedAt: now });
-      } else {
-        await saveGlobalSettings({ timerRunning: true, timerUpdatedAt: now });
-      }
-    };
-
-    window.resetTimer = async function() {
-      await saveGlobalSettings({ timerSeconds: 70 * 60, timerRunning: false, timerUpdatedAt: Date.now() });
-      showToast("計時器已重設為 70:00", "info");
-    };
-
+    // ==================== 10. 視角 4：場控 & 大螢幕排行榜 ====================
     window.toggleBlindMode = async function() {
       const nextState = !appState.settings.blindMode;
       await saveGlobalSettings({ blindMode: nextState });
@@ -1672,7 +1736,6 @@
     };
 
     window.openCredentialsModal = function() {
-      // 1. 12 小隊帳密與起點
       document.getElementById("modal-teams-creds").innerHTML = TEAM_CONFIGS.map(t => `
         <div class="bg-amber-50 border border-amber-300 rounded-xl p-2.5 text-xs">
           <div class="font-black text-slate-800 text-sm">${t.name}</div>
@@ -1681,7 +1744,6 @@
         </div>
       `).join("");
 
-      // 2. 18 位定點 NPC 帳密與金庫密碼
       let fixedHtml = "";
       for (let i = 1; i <= 18; i++) {
         const cfg = FIXED_NPC_CONFIGS[i];
@@ -1700,7 +1762,6 @@
       }
       document.getElementById("modal-fixed-npcs-creds").innerHTML = fixedHtml;
 
-      // 3. 遊走 NPC 與場控
       const roamingHtml = Object.values(ROAMING_NPC_CONFIGS).map(r => `
         <div class="bg-teal-50 border border-teal-200 rounded-xl p-2.5 text-xs">
           <div class="font-black text-slate-800 text-sm">${r.name}</div>
@@ -1768,12 +1829,9 @@
         await saveTeamData(fresh);
       }
       await saveGlobalSettings({
-        blindMode: false,
-        timerSeconds: 70 * 60,
-        timerRunning: false,
-        timerUpdatedAt: Date.now()
+        blindMode: false
       });
-      showToast("全場 12 小隊紀錄與計時器已完全重置！", "success");
+      showToast("全場 12 小隊紀錄已完全重置！各隊下次登入時將啟動 10 分鐘計時。", "success");
     };
 
     function renderAdminView() {
@@ -1811,7 +1869,7 @@
         }
 
         const isStarterDone = team.crackedVaults.includes(team.starterNpc);
-        const barWidth = isBlind ? 50 : Math.min(100, Math.max(6, Math.round((team.score / maxScore) * 100)));
+        const barWidth = isBlind ? 50 : Math.min(100, Math.max(6, Math.round((Math.max(0, team.score) / maxScore) * 100)));
         const achBadges = team.achievements.map(achId => {
           const def = ACHIEVEMENT_DEFS.find(a => a.id === achId);
           return def ? `<span class="text-[11px] font-bold bg-purple-100 text-purple-800 px-2 py-0.5 rounded-md">${def.title}</span>` : "";
@@ -1823,6 +1881,9 @@
               <div class="flex flex-wrap items-center gap-2">
                 ${rankBadge}
                 <span class="text-base sm:text-lg font-black text-slate-800">${team.name}</span>
+                <span id="admin-team-timer-${team.id}" class="text-xs font-bold bg-slate-200 text-slate-600 px-2.5 py-0.5 rounded-full">
+                  ⏱️ 載入中
+                </span>
                 <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isStarterDone ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-800"}">
                   起點#${team.starterNpc} ${isStarterDone ? "已解" : "進行中"}
                 </span>
@@ -1834,7 +1895,7 @@
                 </span>
               </div>
 
-              <div class="text-xl sm:text-2xl font-black ${isBlind ? "text-amber-600 tracking-widest" : "text-slate-900"}">
+              <div class="text-xl sm:text-2xl font-black ${isBlind ? "text-amber-600 tracking-widest" : (team.score < 0 ? "text-rose-600" : "text-slate-900")}">
                 ${isBlind ? "???" : `${team.score} 分`}
               </div>
             </div>
@@ -1847,9 +1908,11 @@
           </div>
         `;
       }).join("");
+
+      updateInactivityTimerDisplays();
     }
 
-    // ==================== 10. 通用彈窗與 Toast 提示 ====================
+    // ==================== 11. 通用彈窗與 Toast 提示 ====================
     window.closeModal = function(modalId) {
       const modal = document.getElementById(modalId);
       modal.classList.add("hidden");
@@ -1878,7 +1941,7 @@
 
     // 啟動初始化
     selectLoginRoleType("team");
-    startLocalTimerTicker();
+    startInactivityWatcher();
     initStorageSystem();
   </script>
 </body>
