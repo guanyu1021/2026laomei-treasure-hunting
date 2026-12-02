@@ -515,24 +515,24 @@
     }
 
     const FIXED_NPC_CONFIGS = {
-      1:  { id: 1,  pin: "N01", vaultCode: "K7M2" },
-      2:  { id: 2,  pin: "N02", vaultCode: "H4P9" },
-      3:  { id: 3,  pin: "N03", vaultCode: "W8R3" },
-      4:  { id: 4,  pin: "N04", vaultCode: "N5T6" },
-      5:  { id: 5,  pin: "N05", vaultCode: "C2X9" },
-      6:  { id: 6,  pin: "N06", vaultCode: "F7B4" },
-      7:  { id: 7,  pin: "N07", vaultCode: "M3Y8" },
-      8:  { id: 8,  pin: "N08", vaultCode: "P6D2" },
-      9:  { id: 9,  pin: "N09", vaultCode: "R9K5" },
-      10: { id: 10, pin: "N10", vaultCode: "T4W7" },
-      11: { id: 11, pin: "N11", vaultCode: "X8N3" },
-      12: { id: 12, pin: "N12", vaultCode: "B5H6" },
-      13: { id: 13, pin: "N13", vaultCode: "D2F9" },
-      14: { id: 14, pin: "N14", vaultCode: "Y7C4" },
-      15: { id: 15, pin: "N15", vaultCode: "G3M8" },
-      16: { id: 16, pin: "N16", vaultCode: "L6P2" },
-      17: { id: 17, pin: "N17", vaultCode: "Q9R5" },
-      18: { id: 18, pin: "N18", vaultCode: "Z4T7" }
+      1:  { id: 1,  pin: "N01", vaultCode: "SUNFLOWER" },
+      2:  { id: 2,  pin: "N02", vaultCode: "WINTER" },
+      3:  { id: 3,  pin: "N03", vaultCode: "LAOMEI" },
+      4:  { id: 4,  pin: "N04", vaultCode: "TREASURE" },
+      5:  { id: 5,  pin: "N05", vaultCode: "DIPPER" },
+      6:  { id: 6,  pin: "N06", vaultCode: "MABEL" },
+      7:  { id: 7,  pin: "N07", vaultCode: "GRAVITY" },
+      8:  { id: 8,  pin: "N08", vaultCode: "FLASHLIGHT" },
+      9:  { id: 9,  pin: "N09", vaultCode: "ADVENTURE" },
+      10: { id: 10, pin: "N10", vaultCode: "GRUNKLE STAN" },
+      11: { id: 11, pin: "N11", vaultCode: "WENDY" },
+      12: { id: 12, pin: "N12", vaultCode: "WADDLES" },
+      13: { id: 13, pin: "N13", vaultCode: "神秘屋" },
+      14: { id: 14, pin: "N14", vaultCode: "超能力" },
+      15: { id: 15, pin: "N15", vaultCode: "日記本" },
+      16: { id: 16, pin: "N16", vaultCode: "金庫密碼" },
+      17: { id: 17, pin: "N17", vaultCode: "蠟像" },
+      18: { id: 18, pin: "N18", vaultCode: "時光捲尺" }
     };
 
     const ROAMING_NPC_CONFIGS = {
@@ -544,7 +544,7 @@
     const ADMIN_PIN = "ADMIN2026";
 
     const TREASURE_TYPES = [
-      { id: "A-R", shape: "A", color: "R", name: "紅寶石 A", bgClass: "bg-rose-500", borderClass: "border-rose-700", textClass: "text-rose-700", lightBg: "bg-rose-50" },
+      { id: "A-R", shape: "紅A", color: "R", name: "紅寶石 A", bgClass: "bg-rose-500", borderClass: "border-rose-700", textClass: "text-rose-700", lightBg: "bg-rose-50" },
       { id: "A-G", shape: "A", color: "G", name: "翡翠綠 A", bgClass: "bg-emerald-500", borderClass: "border-emerald-700", textClass: "text-emerald-700", lightBg: "bg-emerald-50" },
       { id: "A-B", shape: "A", color: "B", name: "藍水晶 A", bgClass: "bg-sky-500", borderClass: "border-sky-700", textClass: "text-sky-700", lightBg: "bg-sky-50" },
       { id: "B-R", shape: "B", color: "R", name: "紅寶石 B", bgClass: "bg-rose-500", borderClass: "border-rose-700", textClass: "text-rose-700", lightBg: "bg-rose-50" },
@@ -1303,7 +1303,7 @@
                   <div class="text-xs font-bold text-slate-600">請在該站附近尋找 4 碼英數密碼卡並輸入：</div>
                 </div>
                 <div class="flex items-center gap-2">
-                  <input type="text" id="vault-input-${npcId}" maxlength="4" placeholder="輸入4碼"
+                  <input type="text" id="vault-input-${npcId}" maxlength="4" placeholder="輸入密碼"
                     class="w-32 text-center text-xl font-black font-mono uppercase tracking-widest bg-white border-2 border-amber-500 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-600" />
                   <button type="button" onclick="submitVaultPassword(${npcId})" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-sm shadow transition shrink-0">
                     解鎖 +100
