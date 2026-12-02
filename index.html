@@ -1064,22 +1064,22 @@
       const uniqueColors = new Set(colors).size;
 
       if (uniqueShapes === 1 && uniqueColors === 1) {
-        return { name: "至尊同花順（同型同色）", basePoints: 300, badge: "👑 極稀有" };
+        return { name: "同型同色", basePoints: 300, badge: "👑 極稀有" };
       }
       if (uniqueShapes === 1 && uniqueColors === 3) {
-        return { name: "同型異色（三色同形）", basePoints: 250, badge: "✨ 稀有" };
+        return { name: "同型異色", basePoints: 250, badge: "✨ 稀有" };
       }
       if (uniqueShapes === 3 && uniqueColors === 1) {
-        return { name: "異型同色（同色三形）", basePoints: 250, badge: "✨ 稀有" };
+        return { name: "異型同色", basePoints: 250, badge: "✨ 稀有" };
       }
       if (uniqueShapes === 3 && uniqueColors === 3) {
-        return { name: "全異大雜燴（全形全色）", basePoints: 220, badge: "🎯 策略" };
+        return { name: "異型異色", basePoints: 220, badge: "🎯 策略" };
       }
       if (uniqueShapes === 1 && uniqueColors === 2) {
-        return { name: "同型兩色（雙子形狀）", basePoints: 180, badge: "⭐ 不錯" };
+        return { name: "同型雙色", basePoints: 180, badge: "⭐ 不錯" };
       }
       if (uniqueShapes === 2 && uniqueColors === 1) {
-        return { name: "異型兩色（雙子色彩）", basePoints: 180, badge: "⭐ 不錯" };
+        return { name: "同色雙型", basePoints: 180, badge: "⭐ 不錯" };
       }
       return { name: "普通組合", basePoints: 100, badge: "📦 基礎" };
     }
@@ -1151,7 +1151,7 @@
 
       const userCode = inputEl.value.trim().toUpperCase();
       if (!userCode) {
-        showToast("請先輸入 4 碼金庫密碼！", "warning");
+        showToast("請先輸入金庫密碼！", "warning");
         return;
       }
 
