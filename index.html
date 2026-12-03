@@ -1209,7 +1209,7 @@
       if (team.crackedVaults.includes(npcId)) {
         showToast(`✅ 第 ${npcId} 號定點金庫已破解完成（+100分已入袋）`, "success");
       } else if (team.unlockedVaults.includes(npcId)) {
-        showToast(`🔑 第 ${npcId} 號金庫權限已開啟！請在上方輸入密碼卡的 4 碼英數字。`, "warning");
+        showToast(`🔑 第 ${npcId} 號金庫權限已開啟！請在上方輸入破解後的密碼。`, "warning");
         const inputEl = document.getElementById(`vault-input-${npcId}`);
         if (inputEl) inputEl.focus();
       } else {
@@ -1300,10 +1300,10 @@
                 <div>
                   <span class="inline-block text-xs font-black bg-amber-500 text-white px-2.5 py-0.5 rounded-md mb-1">權限已開啟</span>
                   <div class="text-base font-black text-slate-800">第 ${npcId} 號定點 NPC 金庫</div>
-                  <div class="text-xs font-bold text-slate-600">請在該站附近尋找 4 碼英數密碼卡並輸入：</div>
+                  <div class="text-xs font-bold text-slate-600">請在該站附近尋找密碼卡，破解後並輸入：</div>
                 </div>
                 <div class="flex items-center gap-2">
-                  <input type="text" id="vault-input-${npcId}" maxlength="4" placeholder="輸入密碼"
+                  <input type="text" id="vault-input-${npcId}"  placeholder="輸入密碼"
                     class="w-32 text-center text-xl font-black font-mono uppercase tracking-widest bg-white border-2 border-amber-500 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-600" />
                   <button type="button" onclick="submitVaultPassword(${npcId})" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-black text-sm shadow transition shrink-0">
                     解鎖 +100
