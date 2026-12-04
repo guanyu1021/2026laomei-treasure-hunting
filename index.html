@@ -435,7 +435,7 @@
         <!-- 區塊 A：12 小隊登入碼與起點對照 -->
         <div>
           <h4 class="text-sm font-black text-amber-800 bg-amber-100 px-3 py-1.5 rounded-lg inline-block mb-3">
-            一、12 小隊登入碼與專屬起點對照表（xA → 3x-2 號｜xB → 3x-1 號）
+            一、12 小隊登入碼與起點對照表（xA → 3x-2 號｜xB → 3x-1 號）
           </h4>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="modal-teams-creds"></div>
         </div>
@@ -915,7 +915,7 @@
         entityWrapper.classList.remove("hidden");
         entityLabel.textContent = "選擇所屬小隊（1A ～ 6B）";
         entitySelect.innerHTML = TEAM_CONFIGS.map(t =>
-          `<option value="${t.id}">${t.name}（專屬起點：第 ${t.starterNpc} 號站）</option>`
+          `<option value="${t.id}">${t.name}（起點：第 ${t.starterNpc} 號）</option>`
         ).join("");
         pinLabel.textContent = "輸入小隊 4 碼登入碼（例：T101）";
         pinInput.placeholder = "例如 T101";
